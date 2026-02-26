@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sargam DJ - Professional DJ Service in Ayodhya</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1><i class="fas fa-music"></i> Sargam DJ</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" class="login-btn" onclick="openLoginModal()"><i class="fas fa-user"></i> Login</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Sargam DJ</h1>
+            <p class="hero-subtitle">Your Trusted DJ Service in Ayodhya</p>
+            <p class="hero-booking">📞 Booking Available 24x7</p>
+            <div class="hero-buttons">
+                <a href="#pricing" class="btn btn-primary">Book Now</a>
+                <a href="https://wa.me/919569510475?text=Hello%20Sargam%20DJ,%20I%20want%20to%20book%20your%20service" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-ring"></i>
+                    <h3>Marriage/शादी</h3>
+                    <p>Complete DJ setup for your special wedding day</p>
+                    <p class="price">₹15,000</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Mundan/मुंडन</h3>
+                    <p>Traditional ceremony with modern music</p>
+                    <p class="price">₹4,000</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-star-and-crescent"></i>
+                    <h3>Chadan/छेदन</h3>
+                    <p>Professional DJ service for celebration</p>
+                    <p class="price">₹4,500</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-om"></i>
+                    <h3>Worship/पूजा</h3>
+                    <p>Devotional music and sound system</p>
+                    <p class="price">₹6,000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Booking Prices</h2>
+            <div class="pricing-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Marriage (शादी)</td>
+                            <td>₹15,000</td>
+                            <td><button class="book-btn" onclick="bookService('Marriage')">Book Now</button></td>
+                        </tr>
+                        <tr>
+                            <td>Mundan (मुंडन)</td>
+                            <td>₹4,000</td>
+                            <td><button class="book-btn" onclick="bookService('Mundan')">Book Now</button></td>
+                        </tr>
+                        <tr>
+                            <td>Chadan (छेदन)</td>
+                            <td>₹4,500</td>
+                            <td><button class="book-btn" onclick="bookService('Chadan')">Book Now</button></td>
+                        </tr>
+                        <tr>
+                            <td>Worship (पूजा)</td>
+                            <td>₹6,000</td>
+                            <td><button class="book-btn" onclick="bookService('Worship')">Book Now</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-info">
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Address</h3>
+                    <p>Ram Nagar Chaukiya,<br>Khajurahat Bikapur,<br>Ayodhya</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p><a href="tel:9569510475">9569510475</a></p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Booking Timing</h3>
+                    <p>24 x 7 Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login / Registration</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Register / Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919569510475?text=Hello%20Sargam%20DJ,%20I%20want%20to%20book%20your%20service" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sargam DJ. All Rights Reserved.</p>
+            <p>Ram Nagar Chaukiya, Khajurahat Bikapur, Ayodhya | Phone: 9569510475</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
